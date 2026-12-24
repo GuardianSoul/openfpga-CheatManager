@@ -1,0 +1,69 @@
+HOW TO ADD CHEATS
+
+FIRST: cheats only work in game cores that support Cheat Manager. The core's own page says whether it does.
+
+
+1. GET A CHEAT LIST
+
+No cheats are included. Three ways to get them:
+
+- Let the plugin "Update Cheat Files" find them for the games on your SD card. It runs in Pocket Sync or pupdate on a computer, and the Cheat Manager then shows your games. Steps 2 and 3 are not needed.
+
+- Download one: https://github.com/libretro/libretro-database/tree/master/cht has lists for many consoles. Open the folder of your console, open the list with your game's name and use the download button. Take the list for your version: (USA), (Europe), (Rev 1). Another version's codes often do nothing or stop the game.
+
+- Write one in a text editor, three lines for each cheat:
+
+cheat0_desc = "Infinite lives"
+cheat0_code = "80012344+0063"
+cheat0_enable = false
+
+cheat1_desc = "Start with all weapons"
+cheat1_code = "80012350+FFFF+80012352+00FF"
+cheat1_enable = false
+
+Do you already have .cht files next to your games? The plugin moves them to the right place, so that there is one file for each game. The file "Your own cheat files report.txt" in Assets/cheats/common says where each file was, and which ones stayed.
+
+
+2. NAME IT
+
+Give it the name of the game's file: Zelda (USA).cht for Zelda (USA).gbc.
+
+For PlayStation, put the game's code in [ ] at the end:
+
+Name of the game (USA) [SLUS-00603].cht
+
+The code is on the disc and the back of the box. Without it the Cheat Manager asks you to enter it.
+
+The name has to end in .cht. A list that ends in .txt is not shown. In Windows Notepad: File, Save as, "All files" as the type, then type the whole name.
+
+
+3. PUT IT ON THE SD CARD
+
+In Assets/cheats/common, in a folder with the same name as the one your games are in:
+
+Games in Assets/gbc: cheats in Assets/cheats/common/gbc
+Games in Assets/playstation: cheats in Assets/cheats/common/playstation
+
+Is that folder not there yet? Make it. If there is a file that ends in .system beside it, such as playstation.system, leave it there.
+
+
+4. SWITCH CHEATS ON
+
+On the Pocket, open the list of cores (openFPGA), then Utility, then Cheat Manager. The Pocket first asks for a list: pick your game's. Or press B there if the Cheat Manager already knows it: choose the platform, then the game. A list you picked once is shown there from then on; a filled circle marks a game that has cheats on, and X turns all of them off.
+
+The A button switches a cheat on or off: a filled circle is on. The X button turns all of them off, or all on if none is on and there are not too many. It is saved by itself; wait for "Saved.". Then start the game in its own core. The cheats stay on until you switch them off here. If you delete a game's .cht file, its cheats go off the next time you start Cheat Manager.
+
+
+IF SOMETHING DOES NOT WORK
+
+- The list is not shown: its name does not end in .cht, or it is not in Assets/cheats/common.
+- "Wrong folder": the list is not in the right folder. Run "Update Cheat Files", or move it on a computer, see step 3.
+- "Can't open this file": the Pocket refuses the file's name or place. Do the same, and give it a shorter or simpler name if that does not help.
+- "SD card error": the card could not be read. Nothing on it was changed. Restart the core; if it stays, check the card on a PC.
+- "Can't use this platform": a file of the game core has an error. Reinstall the game core and try again.
+- "This list can't switch this cheat yet": run the plugin "Update Cheat Files" in Pocket Sync or pupdate. Or add the line that ends in _enable = false yourself, as in step 1.
+- "Not saved": the switch shows what is in the file now. Try again. With "the SD card may be full", make room on the card first. The words and the number in ( ) are for a report.
+- "This list has changed": the file is another one than when you opened it. Go back and open it again.
+- A name is grey: choose it, and the lines below the list say why.
+- A cheat does nothing: check that the list is for your version of the game (PlayStation: that the code in [ ] is the code on your disc) and that the game's core reads cheats. The core may not know this kind of code, or have too many cheats on already. Some cheats only work after you start a new game or level.
+- The game stops or behaves oddly: switch the cheats off one by one. Save on another memory card slot first; a cheat can spoil a save.

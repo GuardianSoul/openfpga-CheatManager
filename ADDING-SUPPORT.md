@@ -25,6 +25,8 @@ Put it after your own platform:
 
 Your core can now open files in `Assets/cheats`, and the plugin knows that your core supports cheats.
 
+Don't add a `Platforms/cheats.json` or an image for it. openFPGA Library would show "Cheats" as a console of its own.
+
 ## 2. Open the game's cheat file
 
 The cheat file has the same name as the game file, but ends in `.cht`:

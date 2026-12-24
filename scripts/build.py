@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RTL, APF, SERV, OUT = ROOT / 'rtl', ROOT / 'third_party/apf', ROOT / 'third_party/serv', ROOT / 'build'
-VERSION, DATE = '0.4.34', '2026-12-24'
+VERSION, DATE = '0.5.0', '2026-12-24'
 
 
 def verilog(rtl=RTL): return [rtl / 'cheat_shell.sv', rtl / 'cheat_cpu.sv', APF / 'core_bridge_cmd.v'] + sorted(SERV.glob('*.v'))
@@ -152,9 +152,9 @@ def package(project, out):
     shutil.copy(ROOT / 'support/info.txt', core)
     lic = core / 'licenses'; lic.mkdir(); shutil.copy(ROOT / 'THIRD_PARTY_NOTICES.md', lic); shutil.copy(SERV / 'LICENSE', lic / 'SERV-ISC.txt')
     shutil.copy(APF / 'APF-NOTICE.txt', lic); shutil.copy(ROOT / 'LICENSE', lic / 'MIT.txt')
-    (sd / 'Platforms/_images').mkdir(parents=True); banner = art.bin(art.picture('banner'))      # one for each platform: openFPGA Library wants both
-    for p in PLATFORMS: (sd / f'Platforms/_images/{p}.bin').write_bytes(banner)
-    for p, n in (('cheatmanager', 'Cheat Manager'), ('cheats', 'Cheats')): (sd / f'Platforms/{p}.json').write_text(json.dumps({'platform': {'category': 'Utility', 'name': n, 'year': 2026, 'manufacturer': 'GuardianSoul'}}, indent=2) + '\n')
+    (sd / 'Platforms/_images').mkdir(parents=True); p = PLATFORMS[0]      # only its own: openFPGA Library makes a card for every platform that comes with a .json, and `cheats` is just the shared folder (as `analogizer` and `jtpatreon`, which come without one)
+    (sd / f'Platforms/_images/{p}.bin').write_bytes(art.bin(art.picture('banner')))
+    (sd / f'Platforms/{p}.json').write_text(json.dumps({'platform': {'category': 'Utility', 'name': 'Cheat Manager', 'year': 2026, 'manufacturer': 'GuardianSoul'}}, indent=2) + '\n')
     d = sd / 'Assets/cheats/common'; d.mkdir(parents=True)
     for n in ('HOW-TO-ADD-CHEATS.txt', 'How to add cheats.cht'): shutil.copy(ROOT / 'support' / n, d)      # to read on a computer; to pick on a Pocket without lists
     # No folders of consoles: a core that reads cheats brings its own, with its console file if it has one

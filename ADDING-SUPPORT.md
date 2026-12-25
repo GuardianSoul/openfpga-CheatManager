@@ -39,11 +39,24 @@ To do this in your core:
 
 1. Get the name of the game file with command `0x0190`.
 2. Remove the folder and the extension. Put `Assets/cheats/common/gbc/` in front and `.cht` behind it, with your own platform instead of `gbc`.
-3. Open that file with command `0x0192`.
+3. Open that file with command `0x0192`, on a data slot of its own (below).
+4. Opening does not load the file yet. Load it with command `0x0180`; length `0xFFFFFFFF` is the whole file.
 
 If the file isn't there, the game has no cheats. Just start the game.
 
-Both commands are in [Analogue's documentation](https://www.analogue.co/developer/docs/host-target-commands).
+The data slot goes in data.json, with an `id` and `address` that are free in your core. With `deferload` the Pocket leaves the slot alone until your core asks for it:
+
+    {
+      "name": "Cheat Manager",
+      "id": 22,
+      "required": false,
+      "parameters": "0x0",
+      "deferload": true,
+      "extensions": ["cht"],
+      "address": "0x70000000"
+    }
+
+The commands are in [Analogue's documentation](https://www.analogue.co/developer/docs/host-target-commands).
 
 **Easier to build:** let the player pick the file. Add this to data.json, with an `id` and `address` that are free in your core:
 
@@ -64,7 +77,7 @@ Each cheat has a name, a code, and whether it is on:
     cheat0_code = "010CAAC6+010DAAC6"
     cheat0_enable = true
 
-- A cheat is on when `enable` is `true` or `1`. Anything else is off.
+- A cheat is on when `enable` is `true` or `1`. Anything else is off, also when a cheat has no `enable` line.
 - A `+` separates the codes of one cheat. Run all of them.
 - There can be any number of spaces around the `=`.
 - Skip all other lines.
@@ -115,6 +128,8 @@ How a code works depends on the console. These are the codes in the lists from t
 | PC Engine, Atari 5200 and 7800, ColecoVision, Jaguar, Lynx, WonderSwan Color | Address and value, `1F03D8:2F` |
 | Other consoles | See [libretro's lists](https://github.com/libretro/libretro-database/tree/master/cht) |
 
+The file has all cheats of the game, and most are off. If your core has room for a limited number of codes, count only the cheats that are on.
+
 Skip codes that your core doesn't know. Tell players which kinds of codes work, and how many can be on.
 
 ## 5. Test it
@@ -127,6 +142,7 @@ Before you release, check that:
 
 - [ ] The game runs as usual without a cheat file, with an empty one, and with all cheats off.
 - [ ] A cheat works when it is on, and stops working after you switch it off and start the game again.
+- [ ] A cheat at the end of a long file works when it is the only one that is on.
 - [ ] The game still runs when more cheats are on than your core can hold.
 - [ ] Sleep and save states still work with a cheat on, if your core has them.
 
@@ -141,6 +157,10 @@ You can copy this to your README:
 
 **What if a player has several versions of a game?**
 Each file name has its own cheat file. Files with the same name in different folders share one.
+
+**What if my core already reads a `.cht` next to the game?**
+You can keep that, but look in the Cheats folder first. Cheat Manager doesn't show files next to the game, so if yours goes first, its switches do nothing.
+When your core has `cheats` in core.json, the plugin moves those files to the Cheats folder the next time it runs.
 
 **What about games with several discs?**
 With an `.m3u` file, all discs use the cheat file with the name of the `.m3u`. Read it once at the start and keep it when the disc is changed. Without an `.m3u`, each disc has its own cheat file.

@@ -5,6 +5,8 @@ Your core opens one file and runs the cheats in it that are on. That is all you 
 Players get the files with the plugin [Update Cheat Files](https://github.com/GuardianSoul/openfpga-CheatManager-plugin) and switch cheats on or off in [Cheat Manager](README.md).
 You need no cheat menu and no cheat database, and nobody has to approve your core.
 
+**Cheat Manager can only read and change files in `Assets/cheats`.** The Pocket gives a core no access to the folders of other platforms, so your core has to use the cheat file in that folder.
+
 There are two kinds of file. Choose one:
 
 | | Text file | Binary file |
@@ -159,8 +161,8 @@ You can copy this to your README:
 Each file name has its own cheat file. Files with the same name in different folders share one.
 
 **What if my core already reads a `.cht` next to the game?**
-You can keep that, but look in the Cheats folder first. Cheat Manager doesn't show files next to the game, so if yours goes first, its switches do nothing.
-When your core has `cheats` in core.json, the plugin moves those files to the Cheats folder the next time it runs.
+You can keep that, but look in `Assets/cheats` first. Cheat Manager can't read or change a file next to the game, so if that one goes first, its switches do nothing.
+When your core has `cheats` in core.json, the plugin moves those files to `Assets/cheats` the next time it runs.
 
 **What about games with several discs?**
 With an `.m3u` file, all discs use the cheat file with the name of the `.m3u`. Read it once at the start and keep it when the disc is changed. Without an `.m3u`, each disc has its own cheat file.

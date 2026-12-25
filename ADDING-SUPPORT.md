@@ -15,7 +15,7 @@ There are two kinds of file. Choose one:
 | Your core | Reads text, so it needs a processor or a text reader | Reads numbers from a table |
 | You also make | Nothing | A short text file that describes your console's codes |
 | Good for | Most cores with a processor | Cores without one, or with little room |
-| Used by | | [PlayStation](https://github.com/GuardianSoul/openfpga-PlayStation) (from 0.6.5), [Nintendo DS](https://github.com/GuardianSoul/openfpga-NintendoDS) (from 0.6.0) |
+| Used by | [GB Plus and GBC Plus](https://github.com/florianalber/gbc-plus) (from 1.2.0) | [PlayStation](https://github.com/GuardianSoul/openfpga-PlayStation) (from 0.6.5), [Nintendo DS](https://github.com/GuardianSoul/openfpga-NintendoDS) (from 0.6.0) |
 
 Players notice no difference. The steps below are for the text file. For the binary file, read [console files](docs/console-files.md) and [the cheat file](docs/cheat-file.md); steps 1, 5 and 6 are the same.
 

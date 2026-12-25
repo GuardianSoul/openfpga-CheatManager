@@ -14,6 +14,7 @@ Supported cores:
 
 - [PlayStation](https://github.com/GuardianSoul/openfpga-PlayStation), from version 0.6.5
 - [Nintendo DS](https://github.com/GuardianSoul/openfpga-NintendoDS), from version 0.6.0
+- [GB Plus and GBC Plus](https://github.com/florianalber/gbc-plus) by florianalber, from version 1.2.0
 - **[Add your core](ADDING-SUPPORT.md)**: a guide for developers, step by step, with sample code
 
 ## Install
